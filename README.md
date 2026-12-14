@@ -10,7 +10,7 @@ Spring Boot 4.2, Spring for Apache Kafka 4.2, Java 21, Kafka 4.2 (KRaft, no ZooK
 
 The codespace comes with Java 21, Maven and Docker. Kafka starts by itself,
 so Lab 0 is already done for you. Wait for the terminal to finish its setup
-the first time (about 2 minutes), then run a lab.
+the first time (about 3 minutes), then run a lab.
 
 Free GitHub accounts get 120 core-hours a month. This codespace uses the
 2-core machine, so that's about 60 hours of practice. Stop it when you're done: **Codespaces → Stop**.
@@ -49,11 +49,19 @@ kt kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic orders --
 
 ## On your own machine
 
-You need Java 21 and Docker.
+You need Java 21 and Docker. On Windows, use WSL 2 and keep the project inside WSL
+(for example in `~`), not under `/mnt/c`.
+
+The easy way: copy the setup prompt from the
+[guide's starter section](https://yashgandhi.app/kafka-field-guide/#agent-prompt)
+into Claude Code or Codex. It clones this repo, starts Kafka, checks that a lab runs,
+and leaves the TODOs for you.
+
+By hand (after unzipping, run `chmod +x mvnw lab` once):
 
 ```bash
 docker compose up -d
-kt() { docker exec -it kafka /opt/kafka/bin/"$@"; }
+kt() { if [ -t 0 ] && [ -t 1 ]; then docker exec -it kafka /opt/kafka/bin/"$@"; else docker exec -i kafka /opt/kafka/bin/"$@"; fi; }
 ./lab 2
 ```
 

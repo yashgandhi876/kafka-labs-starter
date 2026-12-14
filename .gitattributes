@@ -1,2 +1,4 @@
 /mvnw text eol=lf
+lab text eol=lf
+*.sh text eol=lf
 *.cmd text eol=crlf

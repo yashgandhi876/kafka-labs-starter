@@ -5,7 +5,11 @@ set -e
 cd "$(dirname "$0")"
 n="${1:?Usage: ./lab <number>   e.g. ./lab 2}"; shift || true
 if ! docker ps --format '{{.Names}}' | grep -qx kafka; then
-  echo "Starting Kafka..."; docker compose up -d
+  echo "Starting Kafka..."
+  docker compose up -d || {
+    echo "Couldn't start Kafka. If a container named 'kafka' from another project exists,"
+    echo "start it (docker start kafka) or remove it if you don't need it (docker rm -f kafka)."
+    exit 1; }
 fi
 if [ "$n" = "11" ]; then
   ./mvnw test -Dtest=OrderFlowIT && echo && echo "Lab 11 passed: the order was billed exactly once."
