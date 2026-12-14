@@ -1,0 +1,8 @@
+# Lab 0: a single-node Kafka 4.2 in KRaft mode (no ZooKeeper).
+# In Codespaces this starts by itself. On your own machine: docker compose up -d
+services:
+  kafka:
+    image: apache/kafka:4.2.0
+    container_name: kafka
+    ports:
+      - "9092:9092"

@@ -1,0 +1,5 @@
+# Lab 12: Kafka Streams needs an application id (it is also the consumer group and state-store prefix)
+spring:
+  kafka:
+    streams:
+      application-id: totals-app

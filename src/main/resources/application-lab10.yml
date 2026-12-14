@@ -1,0 +1,7 @@
+# Lab 10: a transaction-id-prefix makes Boot run every listener delivery in a Kafka transaction
+spring:
+  kafka:
+    producer:
+      transaction-id-prefix: tx-
+    consumer:
+      isolation-level: read_committed

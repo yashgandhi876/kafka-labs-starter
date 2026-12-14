@@ -1,0 +1,5 @@
+# Lab 6: you commit offsets yourself with Acknowledgment.acknowledge()
+spring:
+  kafka:
+    listener:
+      ack-mode: manual_immediate

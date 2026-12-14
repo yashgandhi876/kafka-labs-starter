@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run one lab:  ./lab 2        Second copy on another port:  ./lab 3 --server.port=8081
+# Lab 11 is a test:  ./lab 11
+set -e
+cd "$(dirname "$0")"
+n="${1:?Usage: ./lab <number>   e.g. ./lab 2}"; shift || true
+if ! docker ps --format '{{.Names}}' | grep -qx kafka; then
+  echo "Starting Kafka..."; docker compose up -d
+fi
+if [ "$n" = "11" ]; then
+  ./mvnw test -Dtest=OrderFlowIT && echo && echo "Lab 11 passed: the order was billed exactly once."
+  exit
+fi
+if [ "$n" = "0" ] || [ "$n" = "1" ]; then
+  echo "Lab $n has no Java code. Kafka is running; use the kt commands from the guide."; exit 0
+fi
+exec ./mvnw -q spring-boot:run -Dspring-boot.run.profiles="lab$n" ${1:+-Dspring-boot.run.arguments="$*"}
